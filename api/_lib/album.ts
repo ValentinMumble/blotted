@@ -69,7 +69,9 @@ export function photoAddress(input: string): URL {
   if (
     'https:' !== address.protocol ||
     'lh3.googleusercontent.com' !== address.hostname ||
-    !address.pathname.startsWith('/pw/')
+    !address.pathname.startsWith('/pw/') ||
+    // What follows a "=" says what to send (a whole video, say): the size asked for is added here.
+    /[=?#]/.test(input)
   )
     throw new HttpError(400, 'That is not a Google Photos album photo');
 

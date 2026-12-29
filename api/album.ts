@@ -1,5 +1,6 @@
 import {albumLink, photoAddress, readAlbum, streamPhoto} from './_lib/album.js';
 import {handle, json} from './_lib/http.js';
+import {checkVisitor} from './_lib/visitors.js';
 
 /**
  * GET /api/album?url=<shared album link>: the album's title and photos (address and full size), read from its
@@ -13,6 +14,7 @@ export function GET(request: Request) {
   return handle(async () => {
     const params = new URL(request.url).searchParams;
     if (params.has('photo')) {
+      checkVisitor(request);
       return streamPhoto(photoAddress(params.get('photo') ?? ''), Number(params.get('w')), Number(params.get('h')));
     }
     const link = albumLink(params.get('url') ?? '');
